@@ -17,6 +17,7 @@ import AdminDashboard from "./routes/admin/AdminDashboard";
 import AdminUsers from "./routes/admin/AdminUsers";
 import AdminBooks from "./routes/admin/AdminBooks";
 import AdminOrders from "./routes/admin/AdminOrders";
+import AdminStub from "./routes/admin/AdminStub";
 import BrandMarkPreview from "./routes/preview/BrandMarkPreview";
 import WordmarkPreview from "./routes/preview/WordmarkPreview";
 import LockupPreview from "./routes/preview/LockupPreview";
@@ -46,6 +47,10 @@ export default function App() {
         <Route path="users" element={<AdminUsers />} />
         <Route path="books" element={<AdminBooks />} />
         <Route path="orders" element={<AdminOrders />} />
+        <Route path="stats" element={<AdminStub kind="stats" />} />
+        <Route path="store-settings" element={<AdminStub kind="storeSettings" />} />
+        <Route path="community" element={<AdminStub kind="community" />} />
+        <Route path="monitoring" element={<AdminStub kind="monitoring" />} />
       </Route>
       {/* Store 영역 — StoreLayout이 TopBar 제공 */}
       <Route path="/store" element={<StoreLayout />}>
