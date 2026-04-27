@@ -1,6 +1,8 @@
 import { Routes, Route } from "react-router-dom";
 import HomePlaceholder from "./routes/HomePlaceholder";
 import AdminLayout from "./components/layout/AdminLayout";
+import MobileLayout from "./components/layout/MobileLayout";
+import MobileLibrary from "./routes/mobile/MobileLibrary";
 import StoreLayout from "./components/layout/StoreLayout";
 import StoreHome from "./routes/store/StoreHome";
 import StoreProductDetail from "./routes/store/StoreProductDetail";
@@ -46,6 +48,14 @@ export default function App() {
         <Route path="product/:id" element={<StoreProductDetail />} />
         <Route path="cart" element={<StoreCart />} />
         <Route path="checkout" element={<StoreCheckout />} />
+      </Route>
+      {/* Mobile 영역 — MobileLayout이 TabBar + max-width 480px 제공 */}
+      <Route path="/mobile" element={<MobileLayout />}>
+        <Route path="library" element={<MobileLibrary />} />
+      </Route>
+      {/* Mobile Library preview */}
+      <Route path="/__preview/MobileLibrary" element={<MobileLayout />}>
+        <Route index element={<MobileLibrary />} />
       </Route>
       {/* Phase 3에서 페이지별 라우트를 섹션 완료에 따라 추가. */}
       {/* __preview/{section} 라우트는 섹션 워커가 추가한다. */}
