@@ -98,3 +98,54 @@ Phase 2에서 발견된 까다로운 요소:
 - `--surface-1` 실제는 `bg-cream-50` 브랜드 명명 → 프로젝트별 의미있는 이름으로
 
 수동 수정 시 `docs/token-audit.md`에도 매핑 기록.
+
+## 7. Reference HTML (spec 모드)
+
+섹션 워커가 컴포넌트 구현 시 비주얼 레퍼런스로 참조하는 정적 HTML 산출물.
+워커는 이 경로를 `Read` 도구로 직접 읽어 마크업/스타일 패턴 확인.
+
+| 컴포넌트군 | 1차 레퍼런스 | 2차 (선택) |
+|-----------|-------------|----------|
+| Brand (BrandMark/Wordmark/Lockup) | `/c/Users/softpuzzle/workspace/chapter/directions/direction-A-final.html` | `/c/Users/softpuzzle/workspace/chapter/directions/icons/logo-mark.svg` |
+| Primitive — Icon | `/c/Users/softpuzzle/workspace/chapter/directions/app-icons.html` | `/c/Users/softpuzzle/workspace/chapter/directions/direction-A-final.html` |
+| Primitive — Button/Card/Stamp/Pill | `/c/Users/softpuzzle/workspace/chapter/directions/direction-A-final.html` | `/c/Users/softpuzzle/workspace/chapter/web/web-prototype.html` |
+| Primitive — Input | `/c/Users/softpuzzle/workspace/chapter/web/web-prototype.html` | `/c/Users/softpuzzle/workspace/chapter/mobile/mobile-prototype.html` |
+| Domain — BookCover | `/c/Users/softpuzzle/workspace/chapter/web/web-prototype.html` | `/c/Users/softpuzzle/workspace/chapter/mobile/mobile-prototype.html` |
+| Domain — ReaderHighlight/Progressbar | `/c/Users/softpuzzle/workspace/chapter/mobile/mobile-prototype.html` | `/c/Users/softpuzzle/workspace/chapter/directions/direction-A-final.html` |
+| Web (Table/KpiCard/Chart/Sidebar/TopBar) | `/c/Users/softpuzzle/workspace/chapter/web/web-prototype.html` | — |
+
+## 8. Brand Guardrails (워커 prompt 주입 baseline)
+
+`docs/components-spec.md` Part 7 (Forbidden Patterns) + `~/workspace/chapter/brand-spec.md` §9 (Anti-AI-Slop) 추출. 모든 워커 prompt 의 `brand_guardrails` 배열에 기본 주입.
+
+### 색상 금지 (G4와 별개로 시각 검증 대상)
+- 보라/자주 그라디언트 금지 (AI slop 1위)
+- Cold tech-blue (#00AAFF 계열) 금지 — Chapter는 웜 모노크롬
+- 형광 연두/네온 라임 금지 (Direction C 폐기)
+- 토큰 외 새 색 즉흥 생성 금지
+
+### 사용 빈도 제한
+- `--terra` 한 화면 1개 dominant accent 원칙 (Admin은 primary CTA + active nav 만)
+- `--butter` 단독 사용 금지 (`--terra`와 페어링 필수)
+- Stamp screen 당 1개 max (1-2개 한도, Admin variant 는 0개)
+- ReaderHighlight reader 화면당 2-3개 max
+
+### 형태/패턴 금지
+- Emoji as icon 금지 (사용자 텍스트는 OK)
+- 좌측 컬러 border accent 카드 금지 (Material/Tailwind slop)
+- Drop shadow 진하게 금지 (max `--shadow-2`, 거의 안 보이게)
+- Inter-as-display 금지 (Inter는 body만, display는 Bricolage)
+- 가짜 stock-photo 책 커버 금지 (BookCover는 솔리드 색만)
+- 마스코트/캐릭터 일러스트 금지 (Direction C 폐기)
+- Confetti / 셀러브레이션 particles 금지
+- `<mark>` 기본 yellow 사용 금지
+- Blur 오버레이 로딩 금지
+
+### 컴포넌트별 추가 금지
+- **Button**: shadow 금지 (flat), outlined border는 terra만, label에 emoji 금지
+- **Card**: 좌측 컬러 border accent 금지, 2 depth 초과 nesting 금지
+- **Input**: terracotta border 금지 (terra는 brand/CTA 전용), drop shadow 금지
+- **Table**: 수직 grid line 금지, zebra(alternating row) 금지, drop shadow 금지
+- **Stamp**: Admin 화면에서는 사용 금지 (대신 `<Pill>`)
+- **BookCover**: 가짜 photographic cover 금지 (솔리드 컬러 + 제목만)
+
