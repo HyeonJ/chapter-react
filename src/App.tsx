@@ -1,6 +1,8 @@
 import { Routes, Route } from "react-router-dom";
 import HomePlaceholder from "./routes/HomePlaceholder";
 import AdminLayout from "./components/layout/AdminLayout";
+import StoreLayout from "./components/layout/StoreLayout";
+import StoreHome from "./routes/store/StoreHome";
 import AdminDashboard from "./routes/admin/AdminDashboard";
 import AdminUsers from "./routes/admin/AdminUsers";
 import AdminBooks from "./routes/admin/AdminBooks";
@@ -35,6 +37,10 @@ export default function App() {
         <Route path="books" element={<AdminBooks />} />
         <Route path="orders" element={<AdminOrders />} />
       </Route>
+      {/* Store 영역 — StoreLayout이 TopBar 제공 */}
+      <Route path="/store" element={<StoreLayout />}>
+        <Route index element={<StoreHome />} />
+      </Route>
       {/* Phase 3에서 페이지별 라우트를 섹션 완료에 따라 추가. */}
       {/* __preview/{section} 라우트는 섹션 워커가 추가한다. */}
       <Route path="/__preview/BrandMark" element={<BrandMarkPreview />} />
@@ -55,6 +61,10 @@ export default function App() {
       <Route path="/__preview/Sidebar" element={<SidebarPreview />} />
       <Route path="/__preview/TopBar" element={<TopBarPreview />} />
       <Route path="/__preview/TabBar" element={<TabBarPreview />} />
+      {/* StoreHome preview — StoreLayout 감싸서 TopBar 포함 */}
+      <Route path="/__preview/StoreHome" element={<StoreLayout />}>
+        <Route index element={<StoreHome />} />
+      </Route>
     </Routes>
   );
 }
