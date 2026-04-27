@@ -1,0 +1,17 @@
+{
+  "name": "@chapter/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chapter design tokens — CSS variables, ESM exports, DTCG JSON",
+  "type": "module",
+  "main": "./src/tokens.js",
+  "exports": {
+    ".": "./src/tokens.js",
+    "./tokens.css": "./src/tokens.css",
+    "./fonts.css": "./src/fonts.css",
+    "./design-tokens.json": "./src/design-tokens.json"
+  },
+  "files": [
+    "src"
+  ]
+}
