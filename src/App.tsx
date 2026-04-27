@@ -6,6 +6,7 @@ import MobileLibrary from "./routes/mobile/MobileLibrary";
 import MobileReader from "./routes/mobile/MobileReader";
 import MobileNotes from "./routes/mobile/MobileNotes";
 import MobileExam from "./routes/mobile/MobileExam";
+import MobileStore from "./routes/mobile/MobileStore";
 import StoreLayout from "./components/layout/StoreLayout";
 import StoreHome from "./routes/store/StoreHome";
 import StoreProductDetail from "./routes/store/StoreProductDetail";
@@ -58,6 +59,7 @@ export default function App() {
         <Route path="reader" element={<MobileReader />} />
         <Route path="notes" element={<MobileNotes />} />
         <Route path="exam" element={<MobileExam />} />
+        <Route path="store" element={<MobileStore />} />
       </Route>
       {/* Mobile Library preview */}
       <Route path="/__preview/MobileLibrary" element={<MobileLayout />}>
@@ -74,6 +76,10 @@ export default function App() {
       {/* Mobile Exam preview */}
       <Route path="/__preview/MobileExam" element={<MobileLayout />}>
         <Route index element={<MobileExam />} />
+      </Route>
+      {/* Mobile Store preview */}
+      <Route path="/__preview/MobileStore" element={<MobileLayout />}>
+        <Route index element={<MobileStore />} />
       </Route>
       {/* Phase 3에서 페이지별 라우트를 섹션 완료에 따라 추가. */}
       {/* __preview/{section} 라우트는 섹션 워커가 추가한다. */}
