@@ -21,8 +21,9 @@
  *   - required_imports: BookCover/Button/Pill/Stamp/Icon 모두 import (재구현 금지)
  */
 
+'use client';
+
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 import { BookCover, BookCoverColor  } from '@chapter/ui';
 import { Button } from '@chapter/ui';
 import { Pill } from '@chapter/ui';
@@ -391,10 +392,15 @@ function RelatedBookCard({ book }: { readonly book: RelatedBook }) {
 
 /* ─── StoreProductDetail (main) ─────────────────────────────── */
 
-export default function StoreProductDetail() {
+interface ProductDetailPageProps {
+  readonly params: { readonly id: string };
+}
+
+export default function StoreProductDetail(_props: ProductDetailPageProps) {
   useInjectStyles('spd-styles', RESPONSIVE_CSS);
 
-  useParams<{ id: string }>();
+  // params.id 는 라우트 파라미터로 받지만, 본 데모는 정적 더미 데이터 사용.
+  // 실제 production: const product = await fetchProduct(_props.params.id);
   const product = PRODUCT;
 
   const [quantity, setQuantity] = useState(1);

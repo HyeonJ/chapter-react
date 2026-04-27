@@ -8,11 +8,6 @@ import MobileNotes from "./routes/mobile/MobileNotes";
 import MobileExam from "./routes/mobile/MobileExam";
 import MobileStore from "./routes/mobile/MobileStore";
 import MobileProfile from "./routes/mobile/MobileProfile";
-import StoreLayout from "./components/layout/StoreLayout";
-import StoreHome from "./routes/store/StoreHome";
-import StoreProductDetail from "./routes/store/StoreProductDetail";
-import StoreCart from "./routes/store/StoreCart";
-import StoreCheckout from "./routes/store/StoreCheckout";
 import AdminDashboard from "./routes/admin/AdminDashboard";
 import AdminUsers from "./routes/admin/AdminUsers";
 import AdminBooks from "./routes/admin/AdminBooks";
@@ -52,13 +47,7 @@ export default function App() {
         <Route path="community" element={<AdminStub kind="community" />} />
         <Route path="monitoring" element={<AdminStub kind="monitoring" />} />
       </Route>
-      {/* Store 영역 — StoreLayout이 TopBar 제공 */}
-      <Route path="/store" element={<StoreLayout />}>
-        <Route index element={<StoreHome />} />
-        <Route path="product/:id" element={<StoreProductDetail />} />
-        <Route path="cart" element={<StoreCart />} />
-        <Route path="checkout" element={<StoreCheckout />} />
-      </Route>
+      {/* Store 영역은 별도 Next.js 앱(@chapter/store, port 5180)으로 이주됨. */}
       {/* Mobile 영역 — MobileLayout이 TabBar + max-width 480px 제공 */}
       <Route path="/mobile" element={<MobileLayout />}>
         <Route path="library" element={<MobileLibrary />} />
@@ -68,32 +57,26 @@ export default function App() {
         <Route path="store" element={<MobileStore />} />
         <Route path="profile" element={<MobileProfile />} />
       </Route>
-      {/* Mobile Library preview */}
+      {/* Mobile preview 라우트 */}
       <Route path="/__preview/MobileLibrary" element={<MobileLayout />}>
         <Route index element={<MobileLibrary />} />
       </Route>
-      {/* Mobile Reader preview */}
       <Route path="/__preview/MobileReader" element={<MobileLayout />}>
         <Route index element={<MobileReader />} />
       </Route>
-      {/* Mobile Notes preview */}
       <Route path="/__preview/MobileNotes" element={<MobileLayout />}>
         <Route index element={<MobileNotes />} />
       </Route>
-      {/* Mobile Exam preview */}
       <Route path="/__preview/MobileExam" element={<MobileLayout />}>
         <Route index element={<MobileExam />} />
       </Route>
-      {/* Mobile Store preview */}
       <Route path="/__preview/MobileStore" element={<MobileLayout />}>
         <Route index element={<MobileStore />} />
       </Route>
-      {/* Mobile Profile preview */}
       <Route path="/__preview/MobileProfile" element={<MobileLayout />}>
         <Route index element={<MobileProfile />} />
       </Route>
-      {/* Phase 3에서 페이지별 라우트를 섹션 완료에 따라 추가. */}
-      {/* __preview/{section} 라우트는 섹션 워커가 추가한다. */}
+      {/* 컴포넌트 단독 preview */}
       <Route path="/__preview/BrandMark" element={<BrandMarkPreview />} />
       <Route path="/__preview/Wordmark" element={<WordmarkPreview />} />
       <Route path="/__preview/Lockup" element={<LockupPreview />} />
@@ -112,22 +95,6 @@ export default function App() {
       <Route path="/__preview/Sidebar" element={<SidebarPreview />} />
       <Route path="/__preview/TopBar" element={<TopBarPreview />} />
       <Route path="/__preview/TabBar" element={<TabBarPreview />} />
-      {/* StoreHome preview — StoreLayout 감싸서 TopBar 포함 */}
-      <Route path="/__preview/StoreHome" element={<StoreLayout />}>
-        <Route index element={<StoreHome />} />
-      </Route>
-      {/* StoreProductDetail preview */}
-      <Route path="/__preview/StoreProductDetail" element={<StoreLayout />}>
-        <Route index element={<StoreProductDetail />} />
-      </Route>
-      {/* StoreCart preview */}
-      <Route path="/__preview/StoreCart" element={<StoreLayout />}>
-        <Route index element={<StoreCart />} />
-      </Route>
-      {/* StoreCheckout preview */}
-      <Route path="/__preview/StoreCheckout" element={<StoreLayout />}>
-        <Route index element={<StoreCheckout />} />
-      </Route>
     </Routes>
   );
 }

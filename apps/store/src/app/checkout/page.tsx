@@ -1,4 +1,6 @@
-﻿/**
+﻿'use client';
+
+/**
  * StoreCheckout — /store/checkout
  *
  * Layout: lg:grid [1fr 360px] → mobile single column

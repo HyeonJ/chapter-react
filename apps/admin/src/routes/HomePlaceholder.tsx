@@ -14,11 +14,13 @@ const ADMIN: LinkItem[] = [
   { to: "/admin/monitoring", label: "모니터링", sub: "구현 예정" },
 ];
 
+// Store는 별도 Next.js 앱 (@chapter/store, http://127.0.0.1:5180)
+const STORE_URL = "http://127.0.0.1:5180";
 const STORE: LinkItem[] = [
-  { to: "/store", label: "서점 홈", sub: "Hero · Featured · Bestsellers" },
-  { to: "/store/product/1", label: "상품 상세", sub: "BookCover lg + 결제 CTA" },
-  { to: "/store/cart", label: "장바구니", sub: "주문 요약" },
-  { to: "/store/checkout", label: "결제하기", sub: "Form + Payment" },
+  { to: `${STORE_URL}/`, label: "서점 홈", sub: "Hero · Featured · Bestsellers" },
+  { to: `${STORE_URL}/product/1`, label: "상품 상세", sub: "BookCover lg + 결제 CTA" },
+  { to: `${STORE_URL}/cart`, label: "장바구니", sub: "주문 요약" },
+  { to: `${STORE_URL}/checkout`, label: "결제하기", sub: "Form + Payment" },
 ];
 
 const MOBILE: LinkItem[] = [
@@ -99,12 +101,23 @@ function CardLink({ items, cols }: { items: LinkItem[]; cols: number }) {
         gap: 12,
       }}
     >
-      {items.map((it) => (
-        <Link key={it.to} to={it.to} style={cardStyle}>
-          <span style={cardLabelStyle}>{it.label}</span>
-          {it.sub ? <span style={cardSubStyle}>{it.sub}</span> : null}
-        </Link>
-      ))}
+      {items.map((it) => {
+        const isExternal = it.to.startsWith("http");
+        if (isExternal) {
+          return (
+            <a key={it.to} href={it.to} style={cardStyle} target="_blank" rel="noreferrer">
+              <span style={cardLabelStyle}>{it.label}</span>
+              {it.sub ? <span style={cardSubStyle}>{it.sub}</span> : null}
+            </a>
+          );
+        }
+        return (
+          <Link key={it.to} to={it.to} style={cardStyle}>
+            <span style={cardLabelStyle}>{it.label}</span>
+            {it.sub ? <span style={cardSubStyle}>{it.sub}</span> : null}
+          </Link>
+        );
+      })}
     </div>
   );
 }

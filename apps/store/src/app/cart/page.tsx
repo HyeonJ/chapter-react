@@ -1,4 +1,6 @@
-﻿/**
+﻿'use client';
+
+/**
  * StoreCart — /store/cart
  *
  * Layout: lg:grid [1fr 360px] (desktop side-by-side) → mobile single column
