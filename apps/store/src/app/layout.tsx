@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TopBar } from "@chapter/ui";
+import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,27 +29,29 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="ko">
       <body>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            minHeight: "100vh",
-            background: "var(--bg)",
-          }}
-        >
-          <TopBar variant="store" cartCount={2} />
-          <main
+        <Providers>
+          <div
             style={{
-              flex: 1,
-              width: "100%",
-              maxWidth: 1280,
-              margin: "0 auto",
-              padding: "24px",
+              display: "flex",
+              flexDirection: "column",
+              minHeight: "100vh",
+              background: "var(--bg)",
             }}
           >
-            {children}
-          </main>
-        </div>
+            <TopBar variant="store" cartCount={2} />
+            <main
+              style={{
+                flex: 1,
+                width: "100%",
+                maxWidth: 1280,
+                margin: "0 auto",
+                padding: "24px",
+              }}
+            >
+              {children}
+            </main>
+          </div>
+        </Providers>
       </body>
     </html>
   );

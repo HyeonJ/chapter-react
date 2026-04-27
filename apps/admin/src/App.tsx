@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import HomePlaceholder from "./routes/HomePlaceholder";
+import LoginPage from "./routes/LoginPage";
 import AdminLayout from "./components/layout/AdminLayout";
 import MobileLayout from "./components/layout/MobileLayout";
 import MobileLibrary from "./routes/mobile/MobileLibrary";
@@ -36,7 +37,8 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePlaceholder />} />
-      {/* Admin 영역 — AdminLayout이 Sidebar + TopBar 제공 */}
+      <Route path="/login" element={<LoginPage />} />
+      {/* Admin 영역 — AdminLayout이 Sidebar + TopBar 제공 + 인증 가드 */}
       <Route path="/admin" element={<AdminLayout />}>
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="users" element={<AdminUsers />} />

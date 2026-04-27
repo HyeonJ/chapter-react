@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   // monorepo workspace 패키지 트랜스파일
-  transpilePackages: ["@chapter/ui", "@chapter/tokens"],
+  transpilePackages: ["@chapter/ui", "@chapter/tokens", "@chapter/api-client"],
   experimental: {
     typedRoutes: true,
   },
