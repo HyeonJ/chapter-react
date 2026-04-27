@@ -19,129 +19,82 @@
 - [x] `docs/project-context.md` 검토 (spec 모드, vite-react-ts)
 
 ## Phase 2 — 분해 (Phase 2b spec 모드)
+- [x] components-spec.md Part 1~5 파싱
+- [x] 분류: Brand 3 / Primitive 6 / Domain 3 / Web 5 = **17개**
+- [x] 의존성 그래프 (Layer 0~2)
+- [x] IosFrame / TabBar skip 결정
+- [x] brand_guardrails 추출 (project-context.md §8)
+- [x] reference HTML 매핑 (project-context.md §7)
+- [x] 사용자 승인 (2026-04-27)
 
-### 컴포넌트 카탈로그 분석 (2026-04-27)
+## Phase 3 — 구현 (17/17 PASS)
 
-`docs/components-spec.md` Part 1~5 파싱 결과:
+### Phase 3-A · Brand (Part 2)
+- [x] 1. **BrandMark** — `src/components/brand/BrandMark.tsx`
+- [x] 2. **Wordmark** — `src/components/brand/Wordmark.tsx`
+- [x] 3. **Lockup** — `src/components/brand/Lockup.tsx`
 
-- **Part 1 Foundation** — 색상/타이포/spacing/radius/shadow/motion 토큰. **이미 `tokens.css` + `tailwind.config.js`로 주입됨** → 별도 컴포넌트 구현 없음 (검토만)
-- **Part 2 Brand** (3개 컴포넌트)
-- **Part 3 Primitive** (6개 컴포넌트)
-- **Part 4 Chapter-Specific** (3개 web 호환 + 2개 RN/프로토타입 전용 skip)
-- **Part 5 Web Components** (5개)
-- **Part 6~12** — 패턴/규칙 (forbidden patterns, a11y, motion ref, icon catalog, breakpoints) → 가드레일로 워커에 주입
+### Phase 3-B · Primitive (Part 3)
+- [x] 4. **Icon** (25 카탈로그) — `src/components/ui/Icon.tsx`
+- [x] 5. **Card** — `src/components/ui/Card.tsx`
+- [x] 6. **Stamp** — `src/components/ui/Stamp.tsx`
+- [x] 7. **Pill** / Badge — `src/components/ui/Pill.tsx`
+- [x] 8. **Button** — `src/components/ui/Button.tsx`
+- [x] 9. **Input** — `src/components/ui/Input.tsx`
 
-**총 구현 단위: 17개 컴포넌트** (Brand 3 + Primitive 6 + Domain 3 + Web 5)
+### Phase 3-C · Domain (Part 4)
+- [x] 10. **BookCover** — `src/components/domain/BookCover.tsx`
+- [x] 11. **ReaderHighlight** — `src/components/domain/ReaderHighlight.tsx`
+- [x] 12. **Progressbar** — `src/components/domain/Progressbar.tsx`
+- [skip] IosFrame — PROTOTYPE ONLY (spec 명시)
+- [skip] TabBar — RN 전용 (vite-react-ts 프로젝트에서 제외)
 
-### 의존성 그래프
-
-```
-Layer 0 (독립):
-  BrandMark, Wordmark, Icon, Card, Stamp, Pill,
-  BookCover, ReaderHighlight, Progressbar, Table, Chart
-
-Layer 1 (Layer 0 의존):
-  Lockup    ← BrandMark + Wordmark
-  Button    ← Icon (leadingIcon/trailingIcon 옵션)
-  Input     ← Icon (leadingIcon)
-  KpiCard   ← Card
-
-Layer 2 (Layer 1 의존):
-  Sidebar   ← Lockup + Icon
-  TopBar    ← Lockup + Icon + Input
-```
-
-### 구현 순서 (Brand → Primitive → Domain → Web)
-
-#### Phase 3-A · Brand (Part 2)
-- [ ] 1. **BrandMark** — 3-bar SVG 로고 (`src/components/brand/BrandMark.tsx`)
-- [ ] 2. **Wordmark** — "Chapter" 텍스트 마크 (`src/components/brand/Wordmark.tsx`)
-- [ ] 3. **Lockup** — BrandMark + Wordmark (`src/components/brand/Lockup.tsx`)
-
-#### Phase 3-B · Primitive (Part 3)
-- [ ] 4. **Icon** — SVG 아이콘 래퍼 + 카탈로그 (`src/components/ui/Icon.tsx`)
-- [ ] 5. **Card** — 컨테이너 (`src/components/ui/Card.tsx`)
-- [ ] 6. **Stamp** — 기울인 뱃지 (`src/components/ui/Stamp.tsx`)
-- [ ] 7. **Pill** / Badge — 상태 칩 (`src/components/ui/Pill.tsx`)
-- [ ] 8. **Button** — 3 variant (`src/components/ui/Button.tsx`)
-- [ ] 9. **Input** — 텍스트 입력 (`src/components/ui/Input.tsx`)
-
-#### Phase 3-C · Domain (Part 4 · Chapter-Specific)
-- [ ] 10. **BookCover** — 솔리드 컬러 + 제목 오버레이 (`src/components/domain/BookCover.tsx`)
-- [ ] 11. **ReaderHighlight** — 인라인 하이라이트 + 마진 노트 (`src/components/domain/ReaderHighlight.tsx`)
-- [ ] 12. **Progressbar** — 책 진도 바 (`src/components/domain/Progressbar.tsx`)
-- ~~IosFrame~~ — PROTOTYPE ONLY, 스킵
-- ~~TabBar~~ — RN 전용, web 프로젝트에서 스킵
-
-#### Phase 3-D · Web (Part 5)
-- [ ] 13. **Table** — Linear-inspired 데이터 테이블 (`src/components/web/Table.tsx`)
-- [ ] 14. **Chart** — 단순 라인 차트 (`src/components/web/Chart.tsx`)
-- [ ] 15. **KpiCard** — 대시보드 메트릭 (`src/components/web/KpiCard.tsx`)
-- [ ] 16. **Sidebar** — Admin 좌측 nav (`src/components/web/Sidebar.tsx`)
-- [ ] 17. **TopBar** — Admin/Store 상단 바 (`src/components/web/TopBar.tsx`)
-
-## Phase 3 — 구현
-
-> Phase 2b 승인 후 채워짐. 각 컴포넌트마다:
-> - 독립 preview 라우트(`/__preview/<Component>`)에서 G1/G7 측정
-> - G4(토큰)/G5(a11y)/G6(text-ratio)/G8(literal text)/G10(write-protection) PASS 필수
-> - PASS 시 자동 커밋: `feat(component): <Name> 구현 (G4-G10 PASS)`
+### Phase 3-D · Web (Part 5)
+- [x] 13. **Table** — `src/components/web/Table.tsx`
+- [x] 14. **Chart** — `src/components/web/Chart.tsx`
+- [x] 15. **KpiCard** — `src/components/web/KpiCard.tsx`
+- [x] 16. **Sidebar** — `src/components/web/Sidebar.tsx`
+- [x] 17. **TopBar** — `src/components/web/TopBar.tsx`
 
 ## Phase 4 — 통합 검증
-- [ ] 컴포넌트 카탈로그 라우트 (`/__catalog`) 추가 (선택)
-- [ ] 대표 컴포넌트 시각 검증
-- [ ] PROGRESS.md 최종 상태 보고
 
-## Brand Guardrails (워커 주입용 — Phase 3 워커 prompt 기본값)
+### 게이트 결과 (17/17)
 
-`docs/components-spec.md` Part 7 + `~/workspace/chapter/brand-spec.md` §9에서 추출:
+| 컴포넌트 | G1 | G4 | G5 | G6 | G7 | G8 | G10 |
+|---------|----|----|----|----|----|----|----|
+| BrandMark | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Wordmark | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Lockup | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Icon | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Card | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Stamp | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Pill | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Button | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Input | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| BookCover | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| ReaderHighlight | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Progressbar | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Table | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Chart | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| KpiCard | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| Sidebar | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+| TopBar | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
 
-### 색상 금지
-- ❌ Purple / Magenta 그라디언트 일체 금지 (AI slop 1위)
-- ❌ Cold tech-blue (#00AAFF 계열) 금지 — Chapter는 웜 모노크롬
-- ❌ Neon lime / 형광 연두 금지 (Direction C 폐기)
-- ❌ 토큰 외 새 색 즉흥 생성 금지
+- **G1 NO_BASELINE**: spec 모드 baseline PNG 미준비 — 차단 아님 (워크플로 명시)
+- **G7 SKIP**: `@lhci/cli` 미설치 — 차단 아님
 
-### 사용 빈도 제한
-- ⚠ `--terra` **한 화면 1개** dominant accent 원칙 (Admin은 primary CTA + active nav만)
-- ⚠ `--butter` 단독 사용 금지 (`--terra`와 페어링 필수)
-- ⚠ Stamp 컴포넌트 **screen 당 1개 max** (1-2개 한도, Admin은 0개)
-- ⚠ ReaderHighlight 한 reader 화면당 2-3개 max
+### 빌드/타입 검증
+- [x] `npm run build` 성공 (vite 5.4.21, 69 modules, dist 11.27 kB CSS + 266.85 kB JS)
+- [x] `npx tsc --noEmit` 클린 (InputPreview.tsx unused 변수 1건 정리 후)
 
-### 형태/패턴 금지
-- ❌ Emoji as icon (UI 아이콘 자리에 emoji 금지, 사용자 콘텐츠는 OK)
-- ❌ 좌측 컬러 border accent 카드 (Material/Tailwind slop)
-- ❌ Drop shadow 진하게 (max `--shadow-2`, 거의 안 보일 정도)
-- ❌ Inter-as-display (Inter는 body만)
-- ❌ 가짜 stock-photo 책 커버 (BookCover는 솔리드 색만)
-- ❌ 마스코트/캐릭터 일러스트 (Direction C 폐기)
-- ❌ Confetti / 셀러브레이션 particles
-- ❌ `<mark>` 기본 yellow 사용
-- ❌ Blur 오버레이 로딩 스테이트
+### Preview 라우트 17개 등록
+- `/__preview/BrandMark`, `/Wordmark`, `/Lockup`
+- `/__preview/Icon`, `/Card`, `/Stamp`, `/Pill`, `/Button`, `/Input`
+- `/__preview/BookCover`, `/ReaderHighlight`, `/Progressbar`
+- `/__preview/Table`, `/Chart`, `/KpiCard`, `/Sidebar`, `/TopBar`
 
-### Table 전용 금지
-- ❌ 수직 grid line
-- ❌ Zebra 행 (alternating row colors)
-- ❌ Drop shadow on table
-
-### Button 전용 금지
-- ❌ Shadow on button (flat)
-- ❌ Outlined variant의 border가 terra 외 색
-- ❌ Emoji in button labels
-
-### Input 전용 금지
-- ❌ Terracotta border (terra는 actions/brand 전용)
-- ❌ Drop shadow on input
-
-## Reference HTML (워커 주입용)
-
-handoff 리포 절대 경로 (워커가 Read 도구로 직접 읽음):
-
-| 컴포넌트군 | reference_html |
-|-----------|---------------|
-| Brand (BrandMark/Wordmark/Lockup) | `/c/Users/softpuzzle/workspace/chapter/directions/direction-A-final.html`, `/c/Users/softpuzzle/workspace/chapter/directions/icons/logo-mark.svg` |
-| Primitive (Icon) | `/c/Users/softpuzzle/workspace/chapter/directions/app-icons.html` |
-| Primitive (Button/Card/Stamp/Pill/Input) | `/c/Users/softpuzzle/workspace/chapter/directions/direction-A-final.html`, `/c/Users/softpuzzle/workspace/chapter/web/web-prototype.html` |
-| Domain (BookCover) | `/c/Users/softpuzzle/workspace/chapter/web/web-prototype.html`, `/c/Users/softpuzzle/workspace/chapter/mobile/mobile-prototype.html` |
-| Domain (ReaderHighlight/Progressbar) | `/c/Users/softpuzzle/workspace/chapter/mobile/mobile-prototype.html`, `/c/Users/softpuzzle/workspace/chapter/directions/direction-A-final.html` |
-| Web (Table/KpiCard/Chart/Sidebar/TopBar) | `/c/Users/softpuzzle/workspace/chapter/web/web-prototype.html` |
+### 후속 메모
+- **G1 baseline 확정 권장**: 시각 검증 후 `--update-baseline` 으로 baseline 확정 → CI 회귀 차단
+- **G7 환경 보강**: `npm i -D @lhci/cli lighthouse` + dev 서버 가동 후 a11y/SEO 점수 측정
+- **추가 토큰화 검토** (BookCover): deepRed/sage/olive/slate 4종은 OKLCH literal 직접 사용 중. tailwind.config.js 또는 tokens.css 에 publisher color 토큰 추가하면 G4 추적 일원화 가능
+- **TabBar**(RN) 후속: 모바일 RN 프로젝트 분리 시 Part 4.3 spec 으로 재구현

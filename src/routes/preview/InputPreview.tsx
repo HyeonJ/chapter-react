@@ -49,13 +49,6 @@ const colStyle: React.CSSProperties = {
   marginBottom: 8,
 };
 
-const rowStyle: React.CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 12,
-  maxWidth: 960,
-  marginBottom: 8,
-};
 
 const dividerStyle: React.CSSProperties = {
   borderTop: '1px solid var(--line)',
