@@ -13,3 +13,11 @@ figma-screenshots/
 tmp/
 .lighthouseci/
 /dev-server.log
+*.tsbuildinfo
+src/**/*.d.ts
+src/components/**/*.js
+src/routes/**/*.js
+src/main.js
+src/App.js
+vite.config.js
+vite.config.d.ts
