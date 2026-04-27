@@ -4,6 +4,7 @@ import AdminLayout from "./components/layout/AdminLayout";
 import StoreLayout from "./components/layout/StoreLayout";
 import StoreHome from "./routes/store/StoreHome";
 import StoreProductDetail from "./routes/store/StoreProductDetail";
+import StoreCart from "./routes/store/StoreCart";
 import AdminDashboard from "./routes/admin/AdminDashboard";
 import AdminUsers from "./routes/admin/AdminUsers";
 import AdminBooks from "./routes/admin/AdminBooks";
@@ -42,6 +43,7 @@ export default function App() {
       <Route path="/store" element={<StoreLayout />}>
         <Route index element={<StoreHome />} />
         <Route path="product/:id" element={<StoreProductDetail />} />
+        <Route path="cart" element={<StoreCart />} />
       </Route>
       {/* Phase 3에서 페이지별 라우트를 섹션 완료에 따라 추가. */}
       {/* __preview/{section} 라우트는 섹션 워커가 추가한다. */}
@@ -70,6 +72,10 @@ export default function App() {
       {/* StoreProductDetail preview */}
       <Route path="/__preview/StoreProductDetail" element={<StoreLayout />}>
         <Route index element={<StoreProductDetail />} />
+      </Route>
+      {/* StoreCart preview */}
+      <Route path="/__preview/StoreCart" element={<StoreLayout />}>
+        <Route index element={<StoreCart />} />
       </Route>
     </Routes>
   );
