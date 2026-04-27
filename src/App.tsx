@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import HomePlaceholder from "./routes/HomePlaceholder";
 import BrandMarkPreview from "./routes/preview/BrandMarkPreview";
 import WordmarkPreview from "./routes/preview/WordmarkPreview";
+import LockupPreview from "./routes/preview/LockupPreview";
 
 export default function App() {
   return (
@@ -11,6 +12,7 @@ export default function App() {
       {/* __preview/{section} 라우트는 섹션 워커가 추가한다. */}
       <Route path="/__preview/BrandMark" element={<BrandMarkPreview />} />
       <Route path="/__preview/Wordmark" element={<WordmarkPreview />} />
+      <Route path="/__preview/Lockup" element={<LockupPreview />} />
     </Routes>
   );
 }
