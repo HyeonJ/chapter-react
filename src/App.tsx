@@ -12,6 +12,7 @@ import InputPreview from "./routes/preview/InputPreview";
 import BookCoverPreview from "./routes/preview/BookCoverPreview";
 import ReaderHighlightPreview from "./routes/preview/ReaderHighlightPreview";
 import ProgressbarPreview from "./routes/preview/ProgressbarPreview";
+import TablePreview from "./routes/preview/TablePreview";
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
       <Route path="/__preview/BookCover" element={<BookCoverPreview />} />
       <Route path="/__preview/ReaderHighlight" element={<ReaderHighlightPreview />} />
       <Route path="/__preview/Progressbar" element={<ProgressbarPreview />} />
+      <Route path="/__preview/Table" element={<TablePreview />} />
     </Routes>
   );
 }
