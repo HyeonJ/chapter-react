@@ -3,9 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "next dev -H 127.0.0.1 -p 5180",
+    "dev": "next dev -H 127.0.0.1 -p 5181",
     "build": "next build",
-    "start": "next start -H 127.0.0.1 -p 5180",
+    "start": "next start -H 127.0.0.1 -p 5181",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"
   },
