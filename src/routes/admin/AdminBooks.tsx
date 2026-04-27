@@ -237,9 +237,9 @@ function Pagination({
             color: 'var(--ink)',
           }}
         >
-          <Icon name="chevron-right" size={14} color="var(--ink)"
-            style={{ transform: 'rotate(180deg)' } as React.CSSProperties}
-          />
+          <span style={{ display: 'inline-flex', transform: 'rotate(180deg)' }}>
+            <Icon name="chevron-right" size={14} color="var(--ink)" />
+          </span>
         </button>
         {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
           <button
