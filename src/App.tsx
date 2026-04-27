@@ -3,6 +3,7 @@ import HomePlaceholder from "./routes/HomePlaceholder";
 import BrandMarkPreview from "./routes/preview/BrandMarkPreview";
 import WordmarkPreview from "./routes/preview/WordmarkPreview";
 import LockupPreview from "./routes/preview/LockupPreview";
+import IconPreview from "./routes/preview/IconPreview";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <Route path="/__preview/BrandMark" element={<BrandMarkPreview />} />
       <Route path="/__preview/Wordmark" element={<WordmarkPreview />} />
       <Route path="/__preview/Lockup" element={<LockupPreview />} />
+      <Route path="/__preview/Icon" element={<IconPreview />} />
     </Routes>
   );
 }
