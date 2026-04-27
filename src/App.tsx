@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import HomePlaceholder from "./routes/HomePlaceholder";
 import AdminLayout from "./components/layout/AdminLayout";
 import AdminDashboard from "./routes/admin/AdminDashboard";
+import AdminUsers from "./routes/admin/AdminUsers";
 import BrandMarkPreview from "./routes/preview/BrandMarkPreview";
 import WordmarkPreview from "./routes/preview/WordmarkPreview";
 import LockupPreview from "./routes/preview/LockupPreview";
@@ -28,6 +29,7 @@ export default function App() {
       {/* Admin 영역 — AdminLayout이 Sidebar + TopBar 제공 */}
       <Route path="/admin" element={<AdminLayout />}>
         <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="users" element={<AdminUsers />} />
       </Route>
       {/* Phase 3에서 페이지별 라우트를 섹션 완료에 따라 추가. */}
       {/* __preview/{section} 라우트는 섹션 워커가 추가한다. */}
