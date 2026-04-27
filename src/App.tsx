@@ -5,6 +5,7 @@ import WordmarkPreview from "./routes/preview/WordmarkPreview";
 import LockupPreview from "./routes/preview/LockupPreview";
 import IconPreview from "./routes/preview/IconPreview";
 import CardPreview from "./routes/preview/CardPreview";
+import StampPreview from "./routes/preview/StampPreview";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       <Route path="/__preview/Lockup" element={<LockupPreview />} />
       <Route path="/__preview/Icon" element={<IconPreview />} />
       <Route path="/__preview/Card" element={<CardPreview />} />
+      <Route path="/__preview/Stamp" element={<StampPreview />} />
     </Routes>
   );
 }
