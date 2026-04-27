@@ -8,93 +8,121 @@
 - **source**: Spec Bundle · /c/Users/softpuzzle/workspace/chapter/handoff
 - **Figma URL**: N/A (spec mode)
 - **fileKey**: N/A (spec mode)
-- **Desktop 캔버스**: 1280px (web, admin/store)
-- **Mobile 캔버스**: 393px (iPhone 15 Pro 기준 — RN 컴포넌트는 web 프로젝트에서 skip)
-- **타겟 surface**: Web (Admin · Store) — RN-only 컴포넌트(IosFrame/TabBar)는 본 React 프로젝트에서 제외
+- **타겟 surface**: Web (Admin · Store) + 모바일 RN-equivalent 라우트 (web 임베드)
 
-## Phase 1 — 부트스트랩
+## Phase 1 — 부트스트랩 ✅
 - [x] Vite 스캐폴드
-- [x] 토큰 소스 주입 (handoff 복사)
-- [x] `docs/token-audit.md` 생성
-- [x] `docs/project-context.md` 검토 (spec 모드, vite-react-ts)
+- [x] handoff 토큰 주입
+- [x] `docs/token-audit.md` / `docs/project-context.md`
 
-## Phase 2 — 분해 (Phase 2b spec 모드)
-- [x] components-spec.md Part 1~5 파싱
-- [x] 분류: Brand 3 / Primitive 6 / Domain 3 / Web 5 = **17개**
+## Phase 2 — 분해 ✅
+- [x] components-spec.md Part 1~5 파싱 → 17 컴포넌트
 - [x] 의존성 그래프 (Layer 0~2)
-- [x] IosFrame / TabBar skip 결정
 - [x] brand_guardrails 추출 (project-context.md §8)
-- [x] reference HTML 매핑 (project-context.md §7)
+- [x] reference HTML 매핑 (§7)
 - [x] 사용자 승인 (2026-04-27)
 
-## Phase 3 — 구현 (17/17 PASS)
+## Phase 3 — 컴포넌트 17/17 ✅
 
-### Phase 3-A · Brand (Part 2)
-- [x] 1. **BrandMark** — `src/components/brand/BrandMark.tsx`
-- [x] 2. **Wordmark** — `src/components/brand/Wordmark.tsx`
-- [x] 3. **Lockup** — `src/components/brand/Lockup.tsx`
+| 분류 | 컴포넌트 |
+|------|---------|
+| Brand (3) | BrandMark · Wordmark · Lockup |
+| Primitive (6) | Icon · Card · Stamp · Pill · Button · Input |
+| Domain (3) | BookCover · ReaderHighlight · Progressbar |
+| Web (5) | Table · Chart · KpiCard · Sidebar · TopBar |
+| (Skip) | IosFrame (PROTOTYPE) · TabBar(RN) — TabBar 는 Phase 5에서 web variant 추가 |
 
-### Phase 3-B · Primitive (Part 3)
-- [x] 4. **Icon** (25 카탈로그) — `src/components/ui/Icon.tsx`
-- [x] 5. **Card** — `src/components/ui/Card.tsx`
-- [x] 6. **Stamp** — `src/components/ui/Stamp.tsx`
-- [x] 7. **Pill** / Badge — `src/components/ui/Pill.tsx`
-- [x] 8. **Button** — `src/components/ui/Button.tsx`
-- [x] 9. **Input** — `src/components/ui/Input.tsx`
+각 컴포넌트별 `/__preview/<Name>` 라우트 등록, G4/G5/G6/G8/G10 ALL PASS.
 
-### Phase 3-C · Domain (Part 4)
-- [x] 10. **BookCover** — `src/components/domain/BookCover.tsx`
-- [x] 11. **ReaderHighlight** — `src/components/domain/ReaderHighlight.tsx`
-- [x] 12. **Progressbar** — `src/components/domain/Progressbar.tsx`
-- [skip] IosFrame — PROTOTYPE ONLY (spec 명시)
-- [skip] TabBar — RN 전용 (vite-react-ts 프로젝트에서 제외)
+## Phase 4 — 컴포넌트 baseline 확정 ✅
+- [x] 17/17 baseline (`baselines/<Name>/desktop.png`) 확정 — `--update-baseline` 일괄 실행
 
-### Phase 3-D · Web (Part 5)
-- [x] 13. **Table** — `src/components/web/Table.tsx`
-- [x] 14. **Chart** — `src/components/web/Chart.tsx`
-- [x] 15. **KpiCard** — `src/components/web/KpiCard.tsx`
-- [x] 16. **Sidebar** — `src/components/web/Sidebar.tsx`
-- [x] 17. **TopBar** — `src/components/web/TopBar.tsx`
+## Phase 5 — 페이지 카탈로그 18/18 ✅
 
-## Phase 4 — 통합 검증
+### 5-A · 선행 (4개)
+- [x] **TabBar(web variant)** — components-spec Part 4.3, RN 명시지만 web React로 구현
+- [x] **AdminLayout** — Sidebar + TopBar(admin) + Outlet
+- [x] **StoreLayout** — TopBar(store) + Outlet (max-w 1280)
+- [x] **MobileLayout** — Outlet + TabBar(bottom fixed, /reader 에서 자동 숨김), max-w 480
 
-### 게이트 결과 (17/17)
+### 5-B · Web Admin (4개) — Joyful Lite 톤
+- [x] **AdminDashboard** — KpiCard 4 + Chart 2 + Table 활동로그
+- [x] **AdminUsers** — 검색/필터칩/Table 15행/페이지네이션
+- [x] **AdminBooks** — BookCover xs in Table + 가격 mono + DRM Pill
+- [x] **AdminOrders** — 기간/결제상태 필터 + Table 15행
 
-| 컴포넌트 | G1 | G4 | G5 | G6 | G7 | G8 | G10 |
-|---------|----|----|----|----|----|----|----|
-| BrandMark | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Wordmark | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Lockup | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Icon | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Card | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Stamp | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Pill | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Button | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Input | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| BookCover | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| ReaderHighlight | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Progressbar | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Table | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Chart | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| KpiCard | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| Sidebar | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
-| TopBar | NO_BASELINE | ✅ | ✅ | ✅ | SKIP | ✅ | ✅ |
+### 5-C · Web Store (4개) — Joyful Commerce 톤
+- [x] **StoreHome** (`/store`) — Hero + 카테고리 + Featured + Bestsellers
+- [x] **StoreProductDetail** (`/store/product/:id`) — Hero(BookCover lg + Stamp 1) + 스펙/소개/추천
+- [x] **StoreCart** (`/store/cart`) — items + 쿠폰 + Card sticky 주문요약
+- [x] **StoreCheckout** (`/store/checkout`) — form/3 fieldset + 결제수단 + Card sticky
 
-- **G1 NO_BASELINE**: spec 모드 baseline PNG 미준비 — 차단 아님 (워크플로 명시)
-- **G7 SKIP**: `@lhci/cli` 미설치 — 차단 아님
+### 5-D · Mobile (6개) — Full Joyful Academy 톤
+- [x] **MobileLibrary** (`/mobile/library`) — Hero clamp + 통계 2 + 미션 Card+Stamp + 서재
+- [x] **MobileReader** (`/mobile/reader`) — TopBar Reader + 본문 + ReaderHighlight 2 + 툴바 5
+- [x] **MobileNotes** (`/mobile/notes`) — 필터 + 노트 카드 7 (HIGHLIGHT/BOOKMARK/MEMO/단어)
+- [x] **MobileExam** (`/mobile/exam`) — 오늘 시험 + Stamp 'PASS' + 성적 + 오답 4
+- [x] **MobileStore** (`/mobile/store`) — 검색 + 카테고리 + Bestsellers + 그리드
+- [x] **MobileProfile** (`/mobile/profile`) — Avatar + 통계 3 + 메뉴 6 + 로그아웃
 
-### 빌드/타입 검증
-- [x] `npm run build` 성공 (vite 5.4.21, 69 modules, dist 11.27 kB CSS + 266.85 kB JS)
-- [x] `npx tsc --noEmit` 클린 (InputPreview.tsx unused 변수 1건 정리 후)
+### 5-E · Admin Stub (4개) — Empty State 통합
+- [x] **AdminStats / StoreSettings / Community / Monitoring** — `AdminStub.tsx` 1 컴포넌트 + 4 라우트
+  - components-spec Part 6.1 Empty State 패턴 (Icon 48 muted + h3 + italic body + 구현 예정 list)
 
-### Preview 라우트 17개 등록
-- `/__preview/BrandMark`, `/Wordmark`, `/Lockup`
-- `/__preview/Icon`, `/Card`, `/Stamp`, `/Pill`, `/Button`, `/Input`
-- `/__preview/BookCover`, `/ReaderHighlight`, `/Progressbar`
-- `/__preview/Table`, `/Chart`, `/KpiCard`, `/Sidebar`, `/TopBar`
+### 5-F · Home Index (1개)
+- [x] **HomePlaceholder** (`/`) — 18 페이지 + 18 컴포넌트 preview 인덱스
 
-### 후속 메모
-- **G1 baseline 확정 권장**: 시각 검증 후 `--update-baseline` 으로 baseline 확정 → CI 회귀 차단
-- **G7 환경 보강**: `npm i -D @lhci/cli lighthouse` + dev 서버 가동 후 a11y/SEO 점수 측정
-- **추가 토큰화 검토** (BookCover): deepRed/sage/olive/slate 4종은 OKLCH literal 직접 사용 중. tailwind.config.js 또는 tokens.css 에 publisher color 토큰 추가하면 G4 추적 일원화 가능
-- **TabBar**(RN) 후속: 모바일 RN 프로젝트 분리 시 Part 4.3 spec 으로 재구현
+## Phase 6 — 통합 검증 ✅
+
+### 게이트 결과
+- 컴포넌트 17개: G4/G5/G6/G8/G10 ALL PASS (Phase 3)
+- 페이지 18개: G4/G5/G6/G8/G10 ALL PASS (Phase 5)
+- Home: G4/G5/G6/G8/G10 PASS
+
+### 빌드/타입
+- [x] `npm run build` — vite 5.4.21, **89 modules**, dist 12 KB CSS + 388 KB JS (gzip 102 KB)
+- [x] `npx tsc --noEmit` 클린
+
+### G1 baseline (17 컴포넌트)
+- [x] `baselines/<Name>/desktop.png` 확정 (threshold 2%)
+
+### G7 Lighthouse
+- [ ] (선택) `@lhci/cli` 미설치 — 모든 라우트 SKIP
+
+## 라우트 맵
+
+```
+/                          Home (디자인 시스템 인덱스)
+
+/admin                     [AdminLayout]
+  ├ /dashboard             AdminDashboard
+  ├ /users                 AdminUsers
+  ├ /books                 AdminBooks
+  ├ /orders                AdminOrders
+  ├ /stats                 AdminStub kind='stats'
+  ├ /store-settings        AdminStub kind='storeSettings'
+  ├ /community             AdminStub kind='community'
+  └ /monitoring            AdminStub kind='monitoring'
+
+/store                     [StoreLayout]
+  ├ /                      StoreHome (index)
+  ├ /product/:id           StoreProductDetail
+  ├ /cart                  StoreCart
+  └ /checkout              StoreCheckout
+
+/mobile                    [MobileLayout]
+  ├ /library               MobileLibrary
+  ├ /reader                MobileReader (TabBar 자동 숨김)
+  ├ /notes                 MobileNotes
+  ├ /exam                  MobileExam
+  ├ /store                 MobileStore
+  └ /profile               MobileProfile
+
+/__preview/<Name>          18 컴포넌트 단독 카탈로그
+```
+
+## 후속 (선택)
+- G7: `npm i -D @lhci/cli lighthouse` 후 라우트별 a11y/SEO 측정
+- BookCover 4 publisher color (deepRed/sage/olive/slate) 토큰화 → tailwind.config.js
+- 스펙 'serif italic' empty-state body — serif 토큰 추가하면 정확 매칭
+- TabBar 진짜 RN 버전: 별도 RN 프로젝트로 재구현 (`react-native-safe-area-context` 사용)
