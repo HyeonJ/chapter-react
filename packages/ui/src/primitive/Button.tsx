@@ -1,3 +1,5 @@
+﻿'use client';
+
 /**
  * Button — spec §3.1
  *

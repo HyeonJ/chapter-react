@@ -1,3 +1,5 @@
+﻿'use client';
+
 /**
  * Sidebar — spec §5.1 Admin Left Nav
  *

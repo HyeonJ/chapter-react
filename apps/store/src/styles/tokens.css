@@ -1,0 +1,149 @@
+/**
+ * Chapter · Design Tokens (CSS Custom Properties)
+ * Source: brand-spec.md §4 · §5 · §7 · §8
+ * Version: 1.0 · 2026-04-24
+ *
+ * Usage: @import this file at the root of your app, or inline its :root block.
+ * Consume with: color: var(--terra), font-family: var(--font-display), etc.
+ */
+
+:root {
+  /* ========== COLOR ========== */
+
+  /* Background & Surface */
+  --bg:            oklch(0.96 0.012 20);    /* rose smoke · page background */
+  --bg-soft:       oklch(0.98 0.008 20);    /* rose smoke lifted · cards */
+  --bg-sunken:     oklch(0.93 0.015 20);    /* rose smoke recessed · sections */
+
+  /* Text */
+  --ink:           oklch(0.18 0.01 60);     /* warm near-black · primary */
+  --ink-soft:      oklch(0.30 0.01 60);     /* secondary */
+  --muted:         oklch(0.55 0.02 60);     /* tertiary · captions · labels */
+
+  /* Accent */
+  --terra:         oklch(0.58 0.18 30);     /* terracotta · primary brand */
+  --terra-dim:     oklch(0.68 0.12 30);     /* terracotta faded · hover */
+  --terra-bg:      oklch(0.90 0.05 25);     /* terracotta soft · badge bg */
+
+  /* Soft accent */
+  --butter:        oklch(0.90 0.05 75);     /* pale butter · secondary emphasis */
+
+  /* Line & Divider */
+  --line:          oklch(0.88 0.012 20);    /* hair borders */
+  --line-strong:   oklch(0.78 0.015 20);    /* focus rings · strong borders */
+
+  /* Status (use sparingly) */
+  --status-ok:     oklch(0.58 0.18 30);     /* success · reuse terra */
+  --status-warn:   oklch(0.90 0.05 75);     /* warning · reuse butter */
+  --status-muted:  oklch(0.55 0.02 60);     /* inactive · reuse muted */
+
+  /* ========== FONT STACK ========== */
+
+  --font-display:  "Bricolage Grotesque", "Pretendard", sans-serif;
+  --font-body:     "Pretendard", "Inter", -apple-system, "SF Pro Text", sans-serif;
+  --font-mono:     "JetBrains Mono", "SF Mono", "Consolas", monospace;
+
+  /* ========== TYPE SCALE (Mobile base) ========== */
+
+  --text-hero:     88px;   /* Home hero number · SAFE-MAX 82px on iPhone 15 Pro */
+  --text-display:  48px;   /* large card title · section head */
+  --text-h1:       28px;   /* page title */
+  --text-h2:       20px;   /* section head · book title */
+  --text-body:     15px;   /* body · UI label */
+  --text-reader:   17px;   /* E-Book reading body */
+  --text-caption:  12px;   /* secondary · meta */
+  --text-data:     11px;   /* mono data · percentages · codes */
+  --text-label:    10px;   /* uppercase signal labels */
+
+  /* ========== FONT WEIGHT ========== */
+
+  --fw-regular:    400;
+  --fw-medium:     500;
+  --fw-semi:       600;
+  --fw-bold:       700;
+  --fw-black:      800;
+
+  /* ========== LETTER SPACING ========== */
+
+  --ls-display:   -0.04em;   /* hero · display */
+  --ls-head:      -0.02em;   /* h1/h2 */
+  --ls-body:       0;
+  --ls-label:      0.15em;   /* uppercase labels */
+  --ls-data:       0.08em;   /* mono data */
+
+  /* ========== LINE HEIGHT ========== */
+
+  --lh-tight:     0.9;      /* hero display */
+  --lh-head:      1.1;      /* h1/h2 */
+  --lh-body:      1.5;      /* body */
+  --lh-reader:    1.7;      /* reader long-form */
+
+  /* ========== SPACING (4px base) ========== */
+
+  --sp-1:   4px;
+  --sp-2:   8px;
+  --sp-3:   12px;
+  --sp-4:   16px;
+  --sp-5:   20px;
+  --sp-6:   24px;
+  --sp-8:   32px;
+  --sp-10:  40px;
+  --sp-14:  56px;
+  --sp-18:  72px;
+
+  /* ========== RADIUS ========== */
+
+  --radius-chip:   6px;     /* badges · stamps · chips */
+  --radius-input:  10px;    /* input · small blocks */
+  --radius-card:   14px;    /* cards · panels */
+  --radius-pill:   999px;   /* pill buttons · rounded chips */
+
+  /* ========== SHADOW (elevation) ========== */
+
+  --shadow-1:  0 1px 3px oklch(0 0 0 / 0.04), 0 1px 2px oklch(0 0 0 / 0.02);
+  --shadow-2:  0 4px 14px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.03);
+  --shadow-3:  0 12px 40px oklch(0 0 0 / 0.10), 0 4px 12px oklch(0 0 0 / 0.04);
+
+  /* ========== MOTION ========== */
+
+  --ease-smooth:  cubic-bezier(0.32, 0.72, 0, 1);          /* default UI transitions */
+  --ease-bounce:  cubic-bezier(0.175, 0.885, 0.32, 1.275); /* achievement · stamp pop */
+
+  --dur-instant:  100ms;    /* hover · tap feedback */
+  --dur-fast:     200ms;    /* toggle · small state change */
+  --dur-medium:   320ms;    /* page transition · badge pop */
+  --dur-slow:     520ms;    /* chapter-complete celebration */
+
+  /* ========== SIGNATURE ROTATIONS ========== */
+  /* Apply max ONCE per screen per brand-spec §10 */
+  --rot-stamp:     4deg;    /* stamp badge */
+  --rot-check:    -8deg;    /* handwritten check mark */
+}
+
+/* Optional dark-mode preview — values unverified in production */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:         oklch(0.22 0.015 20);
+    --bg-soft:    oklch(0.28 0.015 20);
+    --bg-sunken:  oklch(0.18 0.015 20);
+    --ink:        oklch(0.94 0.01 70);
+    --ink-soft:   oklch(0.78 0.015 70);
+    --muted:      oklch(0.62 0.02 65);
+    --terra:      oklch(0.72 0.16 30);
+    --terra-dim:  oklch(0.64 0.14 30);
+    --terra-bg:   oklch(0.32 0.08 25);
+    --butter:     oklch(0.72 0.06 75);
+    --line:       oklch(0.35 0.015 20);
+    --line-strong: oklch(0.45 0.015 20);
+  }
+}
+
+/* ========== FORBIDDEN (DO NOT ADD) ========== */
+/*
+ * Per brand-spec §9 — NEVER introduce:
+ *   ❌ purple / magenta gradients
+ *   ❌ cold tech-blue (#00AAFF family)
+ *   ❌ neon lime (that was Direction C, rejected)
+ *   ❌ ad-hoc hex values — every color must come from a token
+ *   ❌ new emoji icons — use SVG 1.75px stroke
+ */

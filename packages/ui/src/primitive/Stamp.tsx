@@ -1,3 +1,5 @@
+﻿'use client';
+
 /**
  * <Stamp> — Signature Achievement Badge
  *

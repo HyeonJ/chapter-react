@@ -1,3 +1,5 @@
+﻿'use client';
+
 /**
  * ReaderHighlight — Inline phrase highlight for reader body text.
  * Supports optional note bubble (hover/tap toggle).

@@ -1,3 +1,5 @@
+﻿'use client';
+
 /**
  * TabBar — spec §4.3 (web variant)
  *

@@ -1,3 +1,5 @@
+﻿'use client';
+
 /**
  * TopBar — spec §5.2 (Web shared)
  *

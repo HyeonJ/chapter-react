@@ -1,3 +1,5 @@
+﻿'use client';
+
 /**
  * Input — spec §3.6
  *

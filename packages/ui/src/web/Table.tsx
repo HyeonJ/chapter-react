@@ -1,3 +1,5 @@
+﻿'use client';
+
 /**
  * Table<T> — spec §5.3 (Admin)
  *
