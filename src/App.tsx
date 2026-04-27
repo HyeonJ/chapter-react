@@ -9,6 +9,7 @@ import StampPreview from "./routes/preview/StampPreview";
 import PillPreview from "./routes/preview/PillPreview";
 import ButtonPreview from "./routes/preview/ButtonPreview";
 import InputPreview from "./routes/preview/InputPreview";
+import BookCoverPreview from "./routes/preview/BookCoverPreview";
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
       <Route path="/__preview/Pill" element={<PillPreview />} />
       <Route path="/__preview/Button" element={<ButtonPreview />} />
       <Route path="/__preview/Input" element={<InputPreview />} />
+      <Route path="/__preview/BookCover" element={<BookCoverPreview />} />
     </Routes>
   );
 }
