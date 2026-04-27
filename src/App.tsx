@@ -14,6 +14,7 @@ import ReaderHighlightPreview from "./routes/preview/ReaderHighlightPreview";
 import ProgressbarPreview from "./routes/preview/ProgressbarPreview";
 import TablePreview from "./routes/preview/TablePreview";
 import ChartPreview from "./routes/preview/ChartPreview";
+import KpiCardPreview from "./routes/preview/KpiCardPreview";
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
       <Route path="/__preview/Progressbar" element={<ProgressbarPreview />} />
       <Route path="/__preview/Table" element={<TablePreview />} />
       <Route path="/__preview/Chart" element={<ChartPreview />} />
+      <Route path="/__preview/KpiCard" element={<KpiCardPreview />} />
     </Routes>
   );
 }
