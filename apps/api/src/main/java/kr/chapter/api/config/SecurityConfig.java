@@ -22,10 +22,8 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(cors -> {})  // 기본 CorsFilter 사용
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/h2-console/**").permitAll()
                         .anyRequest().permitAll()
-                )
-                .headers(headers -> headers.frameOptions(frame -> frame.disable()));  // h2-console
+                );
         return http.build();
     }
 
