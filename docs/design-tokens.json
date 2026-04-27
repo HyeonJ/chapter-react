@@ -1,0 +1,123 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "_meta": {
+    "brand": "Chapter",
+    "version": "1.0.0",
+    "updated": "2026-04-24",
+    "source": "brand-spec.md",
+    "note": "Format compatible with Style Dictionary and DTCG. hex values are approximations of oklch; prefer oklch when target supports it (all major browsers >=2023)."
+  },
+
+  "color": {
+    "bg":          { "$type": "color", "$value": { "oklch": "0.96 0.012 20", "hex": "#F3EBE8" }, "$description": "rose smoke · page background" },
+    "bg_soft":     { "$type": "color", "$value": { "oklch": "0.98 0.008 20", "hex": "#F8F3F1" }, "$description": "cards · elevated surface" },
+    "bg_sunken":   { "$type": "color", "$value": { "oklch": "0.93 0.015 20", "hex": "#ECE2DE" }, "$description": "sections · recessed surface" },
+
+    "ink":         { "$type": "color", "$value": { "oklch": "0.18 0.01 60",  "hex": "#1F1C19" }, "$description": "primary text" },
+    "ink_soft":    { "$type": "color", "$value": { "oklch": "0.30 0.01 60",  "hex": "#3A3531" }, "$description": "secondary text" },
+    "muted":       { "$type": "color", "$value": { "oklch": "0.55 0.02 60",  "hex": "#79706A" }, "$description": "captions · labels" },
+
+    "terra":       { "$type": "color", "$value": { "oklch": "0.58 0.18 30",  "hex": "#B84A32" }, "$description": "terracotta · primary brand accent" },
+    "terra_dim":   { "$type": "color", "$value": { "oklch": "0.68 0.12 30",  "hex": "#C07464" }, "$description": "terracotta faded · hover" },
+    "terra_bg":    { "$type": "color", "$value": { "oklch": "0.90 0.05 25",  "hex": "#EDD5CA" }, "$description": "terracotta soft · badge backgrounds" },
+
+    "butter":      { "$type": "color", "$value": { "oklch": "0.90 0.05 75",  "hex": "#E9DEC3" }, "$description": "pale butter · secondary emphasis" },
+
+    "line":        { "$type": "color", "$value": { "oklch": "0.88 0.012 20", "hex": "#DFD5D0" }, "$description": "hair borders" },
+    "line_strong": { "$type": "color", "$value": { "oklch": "0.78 0.015 20", "hex": "#C4B8B2" }, "$description": "focus rings · strong borders" }
+  },
+
+  "font": {
+    "display": { "$type": "fontFamily", "$value": ["Bricolage Grotesque", "Pretendard", "sans-serif"] },
+    "body":    { "$type": "fontFamily", "$value": ["Pretendard", "Inter", "-apple-system", "SF Pro Text", "sans-serif"] },
+    "mono":    { "$type": "fontFamily", "$value": ["JetBrains Mono", "SF Mono", "Consolas", "monospace"] }
+  },
+
+  "fontSize": {
+    "hero":    { "$type": "dimension", "$value": "88px", "$description": "Home hero · SAFE-MAX 82px on iPhone 15 Pro" },
+    "display": { "$type": "dimension", "$value": "48px" },
+    "h1":      { "$type": "dimension", "$value": "28px" },
+    "h2":      { "$type": "dimension", "$value": "20px" },
+    "body":    { "$type": "dimension", "$value": "15px" },
+    "reader":  { "$type": "dimension", "$value": "17px", "$description": "E-Book reading body" },
+    "caption": { "$type": "dimension", "$value": "12px" },
+    "data":    { "$type": "dimension", "$value": "11px", "$description": "mono numerical · percentages" },
+    "label":   { "$type": "dimension", "$value": "10px", "$description": "uppercase signal labels" }
+  },
+
+  "fontWeight": {
+    "regular": { "$type": "fontWeight", "$value": 400 },
+    "medium":  { "$type": "fontWeight", "$value": 500 },
+    "semi":    { "$type": "fontWeight", "$value": 600 },
+    "bold":    { "$type": "fontWeight", "$value": 700 },
+    "black":   { "$type": "fontWeight", "$value": 800 }
+  },
+
+  "letterSpacing": {
+    "display": { "$type": "dimension", "$value": "-0.04em" },
+    "head":    { "$type": "dimension", "$value": "-0.02em" },
+    "body":    { "$type": "dimension", "$value": "0" },
+    "label":   { "$type": "dimension", "$value": "0.15em" },
+    "data":    { "$type": "dimension", "$value": "0.08em" }
+  },
+
+  "lineHeight": {
+    "tight":  { "$type": "number", "$value": 0.9 },
+    "head":   { "$type": "number", "$value": 1.1 },
+    "body":   { "$type": "number", "$value": 1.5 },
+    "reader": { "$type": "number", "$value": 1.7 }
+  },
+
+  "spacing": {
+    "1":  { "$type": "dimension", "$value": "4px" },
+    "2":  { "$type": "dimension", "$value": "8px" },
+    "3":  { "$type": "dimension", "$value": "12px" },
+    "4":  { "$type": "dimension", "$value": "16px" },
+    "5":  { "$type": "dimension", "$value": "20px" },
+    "6":  { "$type": "dimension", "$value": "24px" },
+    "8":  { "$type": "dimension", "$value": "32px" },
+    "10": { "$type": "dimension", "$value": "40px" },
+    "14": { "$type": "dimension", "$value": "56px" },
+    "18": { "$type": "dimension", "$value": "72px" }
+  },
+
+  "radius": {
+    "chip":  { "$type": "dimension", "$value": "6px" },
+    "input": { "$type": "dimension", "$value": "10px" },
+    "card":  { "$type": "dimension", "$value": "14px" },
+    "pill":  { "$type": "dimension", "$value": "999px" }
+  },
+
+  "shadow": {
+    "1": { "$type": "shadow", "$value": [
+      { "color": "oklch(0 0 0 / 0.04)", "offsetX": "0", "offsetY": "1px", "blur": "3px", "spread": "0" },
+      { "color": "oklch(0 0 0 / 0.02)", "offsetX": "0", "offsetY": "1px", "blur": "2px", "spread": "0" }
+    ]},
+    "2": { "$type": "shadow", "$value": [
+      { "color": "oklch(0 0 0 / 0.06)", "offsetX": "0", "offsetY": "4px", "blur": "14px", "spread": "0" },
+      { "color": "oklch(0 0 0 / 0.03)", "offsetX": "0", "offsetY": "2px", "blur": "4px", "spread": "0" }
+    ]},
+    "3": { "$type": "shadow", "$value": [
+      { "color": "oklch(0 0 0 / 0.10)", "offsetX": "0", "offsetY": "12px", "blur": "40px", "spread": "0" },
+      { "color": "oklch(0 0 0 / 0.04)", "offsetX": "0", "offsetY": "4px", "blur": "12px", "spread": "0" }
+    ]}
+  },
+
+  "motion": {
+    "ease": {
+      "smooth": { "$type": "cubicBezier", "$value": [0.32, 0.72, 0, 1] },
+      "bounce": { "$type": "cubicBezier", "$value": [0.175, 0.885, 0.32, 1.275] }
+    },
+    "duration": {
+      "instant": { "$type": "duration", "$value": "100ms" },
+      "fast":    { "$type": "duration", "$value": "200ms" },
+      "medium":  { "$type": "duration", "$value": "320ms" },
+      "slow":    { "$type": "duration", "$value": "520ms" }
+    }
+  },
+
+  "rotation": {
+    "stamp": { "$type": "number", "$value": 4,  "$description": "stamp badge tilt (deg)" },
+    "check": { "$type": "number", "$value": -8, "$description": "handwritten check tilt (deg)" }
+  }
+}
