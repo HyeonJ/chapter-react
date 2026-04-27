@@ -23,4 +23,10 @@ public interface BookMapper {
     Book findById(@Param("id") Long id);
 
     List<Book> findBestsellers(@Param("limit") int limit);
+
+    void insert(Book book);
+
+    int update(Book book);
+
+    int deleteById(@Param("id") Long id);
 }

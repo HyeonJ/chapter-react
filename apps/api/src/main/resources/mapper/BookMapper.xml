@@ -58,4 +58,27 @@
         LIMIT #{limit}
     </select>
 
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO books (title, author, publisher, price, color, subject, stock, is_bestseller)
+        VALUES (#{title}, #{author}, #{publisher}, #{price}, #{color}, #{subject}, #{stock}, #{isBestseller})
+    </insert>
+
+    <update id="update">
+        UPDATE books
+        SET title = #{title},
+            author = #{author},
+            publisher = #{publisher},
+            price = #{price},
+            color = #{color},
+            subject = #{subject},
+            stock = #{stock},
+            is_bestseller = #{isBestseller},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM books WHERE id = #{id}
+    </delete>
+
 </mapper>
