@@ -11,6 +11,12 @@ body,
   min-height: 100%;
 }
 
+/* Input component — placeholder color via token */
+.chapter-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, sans-serif;
